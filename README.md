@@ -1,8 +1,66 @@
-# LevelUp Air support assistant: launch memo
+# LevelUp Air — AI Support Assistant Evaluation
 
-Week 1 assignment of the AI System Design Bootcamp by LevelUp Labs. A storm grounded half the fleet, 4,000 cancellation emails piled up, and I tested whether an open-weight model can draft the replies.
+**Week 1 assignment, AI System Design Bootcamp by LevelUp Labs**
 
-**Models:** Qwen/Qwen3-1.7B and Qwen/Qwen3-4B, run on a Colab T4 GPU.
+A storm grounded half the fleet and 4,000 cancellation emails piled up. I built and tested an AI assistant that drafts customer replies, then made a launch decision from real measurements: accuracy, cost, speed, language quality, and failure cases.
+
+![What I built and tested](assets/overview.png)
+
+## TL;DR
+
+| Question | Answer |
+|---|---|
+| Should it launch? | **Go, with conditions** — limited English pilot, not full auto-send |
+| Best setup | **Qwen3-1.7B, thinking off** |
+| Prompt result | **6/10** correct, up from manager prompt **2/10** |
+| Speed / cost | **2.1s per reply**, **$24.27 for 4,000 emails** |
+| Biggest surprise | Hindi cost **$11.97 per 1k** emails vs English **$4.94** |
+| Main risk | Model still invents policy and sometimes gets fare maths wrong |
+
+![Prompt and language results](assets/results.png)
+
+## What I did
+
+1. **Wrote a system prompt** with the airline policy: cancelled flight = full refund or 120% travel credit, delayed flight = free rebooking only, always show both dollar amounts, reply in the customer's language, never invent cover.
+2. **Tested it on 10 emails** and judged every reply against the correct answer. My prompt scored 6/10; the manager prompt scored 2/10. A longer second try regressed to 1/10, so I kept the shorter prompt.
+3. **Measured language expansion** in English, Spanish, and Hindi: token use, cost per 1,000 emails, and reply quality.
+4. **Tested escalation**: bags, pets, hotels, claimed supervisor approvals, and pressure cases. The model still invented a free checked bag and 12-month credit validity, so those cases need a human.
+5. **Fixed long-chat context trimming**: the old code dropped the policy message. My `my_fit` keeps policy + newest message and drops the oldest chat turn. It passes 3/3 checks.
+6. **Compared model setups**: Qwen3-1.7B vs 4B, thinking on vs off, for refund-amount accuracy, seconds per reply, and cost.
+
+![Model tradeoff](assets/model-tradeoff.png)
+
+## Key findings
+
+- **Shorter, clearer prompt won.** 239 tokens beat both the 71-token manager prompt and my longer retry.
+- **Hindi is expensive and risky for now.** $11.97/1k vs $4.94 English, and one Hindi delay reply wrongly promised a refund.
+- **Spanish is the safer expansion.** $4.84/1k, similar to English.
+- **Thinking improves maths but breaks the time limit.** Small + thinking on: 4/5 amounts right, but 14.9s per reply. Within 8s and $100 limits, Small + thinking off is the launch pick.
+- **Human review is still required** for outside-policy requests, claimed approvals, exceptions, Hindi emails, and any fare amount before money is promised.
+
+## Files in this repo
+
+| File | What it is |
+|---|---|
+| `AI_System_Design_Bootcamp_Week_1_Assignment.ipynb` | Completed notebook with code, experiments, answers, and launch memo |
+| `results.csv` | Raw experiment results |
+| `assets/` | Charts used in this README |
+| `README.md` | This summary + full launch memo below |
+
+## How to run
+
+1. Open the notebook in Google Colab.
+2. Use a T4 GPU runtime.
+3. Add your Hugging Face token as Colab Secret `HF_TOKEN` with notebook access on. Never paste tokens into code or commit them.
+4. Run cells top to bottom.
+
+Models used: `Qwen/Qwen3-1.7B` and `Qwen/Qwen3-4B`.
+
+## Skills shown
+
+Prompt engineering · LLM evaluation · cost modelling · multilingual testing · context-window management · failure analysis · launch decision making
+
+---
 
 ## My call
 
