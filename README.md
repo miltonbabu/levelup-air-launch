@@ -19,6 +19,20 @@ A storm grounded half the fleet and 4,000 cancellation emails piled up. I built 
 
 ![Prompt and language results](assets/results.png)
 
+## Colab screenshots
+
+Real screenshots from my completed notebook.
+
+![Colab assignment title](assets/screenshots/colab-title.png)
+
+**Prompt scoreboard — manager 2/10, my Try 1 prompt 6/10**
+
+![Colab prompt scoreboard](assets/screenshots/colab-scoreboard.png)
+
+**Launch memo — Go, with conditions**
+
+![Colab launch memo](assets/screenshots/colab-launch-memo.png)
+
 ## What I did
 
 1. **Wrote a system prompt** with the airline policy: cancelled flight = full refund or 120% travel credit, delayed flight = free rebooking only, always show both dollar amounts, reply in the customer's language, never invent cover.
@@ -44,7 +58,7 @@ A storm grounded half the fleet and 4,000 cancellation emails piled up. I built 
 |---|---|
 | `AI_System_Design_Bootcamp_Week_1_Assignment.ipynb` | Completed notebook with code, experiments, answers, and launch memo |
 | `results.csv` | Raw experiment results |
-| `assets/` | Charts used in this README |
+| `assets/` | Charts and Colab screenshots used in this README |
 | `README.md` | This summary + full launch memo below |
 
 ## How to run
